@@ -1,0 +1,32 @@
+package go_context
+
+import (
+	"context"
+	"fmt"
+	"testing"
+)
+
+func TestContextWithValue(t *testing.T) {
+	contextA := context.Background()
+
+	// Context A
+	contextB := context.WithValue(contextA, "b", "B")
+	contextC := context.WithValue(contextA, "c", "C")
+
+	// Context B
+	contextD := context.WithValue(contextB, "d", "D")
+	contextE := context.WithValue(contextB, "e", "E")
+
+	// Context C
+	contextF := context.WithValue(contextC, "f", "F")
+	contextG := context.WithValue(contextC, "g", "G")
+
+	fmt.Println("Context: ", contextA)
+	fmt.Println("Context: ", contextB)
+	fmt.Println("Context: ", contextC)
+	fmt.Println("Context: ", contextD)
+	fmt.Println("Context: ", contextE)
+	fmt.Println("Context: ", contextF)
+	fmt.Println("Context: ", contextG)
+
+}
